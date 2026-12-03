@@ -48,8 +48,11 @@ runs:
     - name: Configure Toolchain Properties
       if: ${{ inputs.java-toolchain == 'true' }}
       shell: bash
+      env:
+        JAVA_VERSION: ${{ inputs.java-version }}
+        TOOLCHAIN_JAVA_HOME: ${{ env[format('JAVA_HOME_{0}_X64', inputs.java-version)] }}
       run: |
-        echo toolchainVersion=${{ inputs.java-version }} >> $HOME/.gradle/gradle.properties
+        echo "toolchainVersion=$JAVA_VERSION" >> "$HOME/.gradle/gradle.properties"
         echo systemProp.org.gradle.java.installations.auto-detect=false >> $HOME/.gradle/gradle.properties
         echo systemProp.org.gradle.java.installations.auto-download=false >> $HOME/.gradle/gradle.properties
-        echo systemProp.org.gradle.java.installations.paths=${{ format('$JAVA_HOME_{0}_X64', inputs.java-version) }} >> $HOME/.gradle/gradle.properties
+        echo "systemProp.org.gradle.java.installations.paths=$TOOLCHAIN_JAVA_HOME" >> "$HOME/.gradle/gradle.properties"

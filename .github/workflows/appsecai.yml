@@ -24,7 +24,7 @@ jobs:
           pip install semgrep
           semgrep scan --config auto --verbose --sarif --output semgrep-results.sarif .
       - name: AppSecAI
-        uses: AppSecureAI/automation-action@v1
+        uses: AppSecureAI/automation-action@49845888866a2bf2a4eaf9b97d462636e12e12e5 # v1
         with:
           file: semgrep-results.sarif
         env:

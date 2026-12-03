@@ -22,7 +22,10 @@ runs:
         JF_ENV_SPRING: ${{ inputs.jfrog-cli-config-token }}
     - name: Download Release Artifacts
       shell: bash
-      run: jf rt download --spec ${{ format('{0}/artifacts.spec', github.action_path) }} --spec-vars 'buildName=${{ format('spring-framework-{0}', inputs.spring-framework-version) }};buildNumber=${{ github.run_number }}'
+      env:
+        ARTIFACTS_SPEC: ${{ format('{0}/artifacts.spec', github.action_path) }}
+        SPEC_VARS: buildName=${{ format('spring-framework-{0}', inputs.spring-framework-version) }};buildNumber=${{ github.run_number }}
+      run: jf rt download --spec "$ARTIFACTS_SPEC" --spec-vars "$SPEC_VARS"
     - name: Sync
       uses: spring-io/central-publish-action@0c03960e9b16fdfe70e2443e1d5393cbc3a35622 # v0.3.0
       with:

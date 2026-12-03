@@ -24,4 +24,5 @@ runs:
       shell: bash
       env:
         GITHUB_TOKEN: ${{ inputs.token }}
-      run: gh release create ${{ format('v{0}', inputs.milestone) }} --notes-file changelog.md ${{ inputs.pre-release == 'true' && '--prerelease' || '' }}
+        RELEASE_TAG: ${{ format('v{0}', inputs.milestone) }}
+      run: gh release create "$RELEASE_TAG" --notes-file changelog.md ${{ inputs.pre-release == 'true' && '--prerelease' || '' }}
